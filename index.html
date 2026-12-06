@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celebración 80 Años Papá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: resumen fijo a la derecha, familias y supuestos a la izquierda; en celular el resumen va arriba. */
+:root{
+  --bg:#f1f3f5; --surface:#ffffff; --ink:#1f2d3d; --muted:#5f6f82; --line:#cdd7e3; --stripe:#f3f5f8; --head:#2e75b6; --on-head:#ffffff;
+  --accent:#2e75b6; --accent-text:#2e75b6; --accent-soft:#e3edf8; --on-accent:#ffffff;
+  --warn:#9a5b00; --warn-soft:#fbecd0; --warn-line:#e2b765;
+  --bad:#a8271f; --bad-soft:#fbe0dc;
+  --font-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;flex-direction:column;gap:6px;margin-bottom:22px;background:var(--head);color:var(--on-head);padding:22px 24px;border-radius:4px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--on-head);opacity:.85}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.lede{color:var(--on-head);opacity:.9;max-width:62ch;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
+.main{display:flex;flex-direction:column;gap:30px;min-width:0}
+aside.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:959px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.side{position:static;order:-1}
+}
+section h2{font-size:21px;font-weight:700;margin-bottom:4px}
+section .hint{color:var(--muted);margin:0 0 14px;max-width:70ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.papa{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--accent-soft);margin-bottom:14px}
+.papa b{font-family:var(--font-display)}
+.papa p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.papa .badge{flex:none;font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--accent-text);line-height:1}
+
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.fam{display:flex;flex-direction:column;overflow:hidden}
+.fam header{padding:12px 16px;background:var(--head);color:var(--on-head)}
+.fam h3{font-size:18px;font-weight:700}
+.fam .sub{margin:2px 0 0;color:var(--on-head);opacity:.85;font-size:13px}
+.people{list-style:none;margin:0;padding:0 16px}
+.person:nth-child(even){background:var(--stripe);margin:0 -16px;padding-left:16px;padding-right:16px}
+.person{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.pname{font-weight:600}
+.pname em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 11px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:var(--bg)}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg button[aria-pressed="true"][data-v="va"]{background:var(--accent);color:var(--on-accent)}
+.seg button[aria-pressed="true"][data-v="open"]{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn-line)}
+.seg button[aria-pressed="true"][data-v="no"]{background:var(--line);color:var(--ink)}
+.famfoot{margin-top:6px;padding:12px 16px 14px;background:var(--stripe);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.famfoot .big{font-family:var(--font-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.famfoot .big small{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted)}
+.famfoot .line{font-size:13px;color:var(--muted)}
+.famfoot .line.open{color:var(--warn);font-weight:600}
+
+.assump{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:600;font-size:14px}
+.field small{color:var(--muted);font-size:12.5px}
+.field input{font:inherit;font-variant-numeric:tabular-nums;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+
+.chartcard{padding:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:20px;height:0;border-top:3px solid var(--accent)}
+.legend i.o{border-top:3px dashed var(--warn)}
+.legend i.f{border-top:2px solid var(--ink)}
+.legend i.d{border-top:2px dashed var(--muted)}
+svg.chart{width:100%;height:auto;display:block}
+svg .gl{stroke:var(--line);stroke-width:1}
+svg .tx{fill:var(--muted);font-size:11px;font-family:var(--font-body)}
+svg .tv{font-size:11.5px;font-weight:700;font-family:var(--font-body)}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+
+details.tbl{margin-top:12px}
+details summary{cursor:pointer;font-weight:600;color:var(--accent-text);padding:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--on-head);background:var(--head);font-weight:600;border-bottom:0}
+tbody tr{background:var(--surface)}
+tbody tr:nth-child(even){background:var(--stripe)}
+td.hito{text-align:left;color:var(--accent-text);font-weight:600;font-size:13px}
+
+/* Resumen */
+.sum{padding:18px}
+.sum h2{font-size:18px;margin-bottom:8px}
+.sumtbl th:first-child{background:transparent}
+.insight{margin:0 0 14px;font-size:15px}
+.insight b{font-variant-numeric:tabular-nums}
+.sumtbl th,.sumtbl td{padding:7px 4px}
+.sumtbl td:first-child{white-space:normal;color:var(--muted)}
+.sumtbl .strong td{font-weight:700;color:var(--ink);border-bottom:0;padding-top:10px}
+.sumtbl .strong td:first-child{color:var(--ink)}
+.sumtbl td.neg{color:var(--bad)}
+.alerts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.alerts li{padding:9px 11px;border-radius:8px;font-size:13.5px;background:var(--accent-soft)}
+.alerts li.warn{background:var(--warn-soft);color:var(--warn)}
+.alerts li.bad{background:var(--bad-soft);color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:600;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(.96)}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin:0}
+textarea.copybox{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.paybar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.paybar i{display:block;height:100%;background:var(--accent)}
+.paytbl th,.paytbl td{text-align:center;padding:6px 6px}
+.paytbl th:first-child,.paytbl td:first-child{text-align:left;position:sticky;left:0}
+.paytbl td:first-child{background:inherit}
+.paytbl th:first-child{background:var(--head)}
+.paytbl td:first-child small{display:block;color:var(--muted);font-size:12px}
+.paytbl input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
+.paytbl .na{color:var(--muted)}
+.paytbl tfoot td{font-weight:700;border-bottom:0}
+.paytbl .rt{font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">21 de diciembre de 2027 · 4 días, 3 noches</div>
+    <h1>Celebración 80 Años Papá</h1>
+    <p class="lede">Plan de ahorro, celebración Cumpleaños Antuquito.</p>
+  </header>
+
+  <div class="layout">
+    <div class="main">
+      <section aria-labelledby="h-fam">
+        <h2 id="h-fam">Quién va</h2>
+        <p class="hint">Es una simulación en tu pantalla: lo que cambies aquí no modifica el plan oficial ni lo ven los demás. Marca a cada persona como <b>Va</b>, <b>Abierto</b> (aún no confirma) o <b>No va</b>. Cada persona que va aporta el mismo valor al mes: $100.000 por pareja equivale a $50.000 por persona.</p>
+        <div class="papa">
+          <div class="badge" aria-hidden="true">80</div>
+          <div><b>Papá Antonio, invitado de honor</b><p>No aporta y cuenta en la capacidad de la finca. Es sorpresa: no lo agreguen al grupo de WhatsApp.</p></div>
+        </div>
+        <div class="fams" id="fams"></div>
+      </section>
+
+      <section aria-labelledby="h-sup">
+        <h2 id="h-sup">Supuestos</h2>
+        <p class="hint">Valores para discutir en la reunión.</p>
+        <div class="card assump">
+          <div class="field"><label for="in-pp">Aporte por persona al mes</label><input id="in-pp" type="number" min="0" step="5000" inputmode="numeric"><small>Equivale a $100.000 por pareja.</small></div>
+          <div class="field"><label for="in-cuotas">Número de cuotas</label><input id="in-cuotas" type="number" min="1" max="10" step="1" inputmode="numeric"><small>10 cuotas: de febrero a noviembre de 2027.</small></div>
+          <div class="field"><label for="in-finca">Costo de la finca</label><input id="in-finca" type="number" min="0" step="100000" inputmode="numeric"><small>Estimado para 4 días y 3 noches.</small></div>
+          <div class="field"><label for="in-cap">Capacidad de la finca (personas)</label><input id="in-cap" type="number" min="1" step="1" inputmode="numeric"><small>Incluye a Papá.</small></div>
+          <div class="field"><label for="in-colchon">Colchón para imprevistos</label><input id="in-colchon" type="number" min="0" step="50000" inputmode="numeric"><small>No se gasta hasta el final.</small></div>
+          <div class="field"><label for="in-abono">Abono para reservar (%)</label><input id="in-abono" type="number" min="0" max="100" step="5" inputmode="numeric"><small>Muchas fincas piden 30% a 50%.</small></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-chart">
+        <h2 id="h-chart">Cómo crece el ahorro</h2>
+        <p class="hint">Dinero acumulado al final de cada mes frente al costo de la finca.</p>
+        <div class="card chartcard">
+          <div class="legend" id="legend"></div>
+          <div id="chart"></div>
+          <details class="tbl">
+            <summary>Ver tabla por mes</summary>
+            <div class="scroll"><table id="mtable"></table></div>
+          </details>
+        </div>
+      </section>
+      <section aria-labelledby="h-pay">
+        <h2 id="h-pay">Pagos por mes</h2>
+        <p class="hint">Aquí se ven los pagos al día. Los actualiza el administrador cuando cada familia consigna; en esta tabla nadie más puede marcar.</p>
+        <div class="card chartcard">
+          <div id="payprog"></div>
+          <div class="scroll"><table class="paytbl" id="paytbl"></table></div>
+          <p class="status" id="paystatus" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Resumen">
+      <div class="card sum">
+        <h2>Resumen</h2>
+        <p class="insight" id="insight"></p>
+        <div class="scroll"><table class="sumtbl" id="sumtbl"></table></div>
+        <ul class="alerts" id="alerts"></ul>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btn-copy" type="button">Copiar resumen</button>
+        <button class="btn" id="btn-reset" type="button">Restablecer</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <textarea class="copybox" id="copybox" readonly hidden aria-label="Resumen para copiar"></textarea>
+    </aside>
+  </div>
+</div>
+
+<script>
+const MONTHS=['Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
+const MONTHS_FULL=['febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre'];
+const FAMS=[
+  {name:'Edwin Guerrero', sub:'Con su esposa Xerix y sus hijos Karilyn y Samuel', m:[
+    {n:'Edwin'},{n:'Xerix'},{n:'Karilyn',own:true},{n:'Samuel',own:true}]},
+  {name:'Sandra Guerrero', sub:'Con sus hijos Mateo, Habibbe y Joseph', m:[
+    {n:'Sandra'},{n:'Habibbe'},{n:'Joseph'},{n:'Mateo',own:true}]},
+  {name:'Luis Carlos Guerrero', sub:'Con su esposa Susana y su hija Carito', m:[
+    {n:'Luis Carlos'},{n:'Susana'},{n:'Carito'}]},
+  {name:'Miguel Guerrero', sub:'Con su esposa Andrea', m:[
+    {n:'Miguel'},{n:'Andrea'}]},
+  {name:'Freddy Guerrero', sub:'Con su esposa Criss y su hija Lucianita', m:[
+    {n:'Freddy'},{n:'Criss'},{n:'Lucianita'}]}
+];
+const DEFAULT_PARAMS={pp:50000,cuotas:10,finca:4500000,cap:17,colchon:300000,abono:50};
+const STORE='cumple-papa-simulacion-v1';
+const LABEL={va:'Va',open:'Abierto',no:'No va'};
+
+function defaults(){
+  const status={};
+  FAMS.forEach((f,fi)=>f.m.forEach((m,mi)=>{status[fi+'-'+mi]=m.def||'va';}));
+  return {params:{...DEFAULT_PARAMS},status};
+}
+let state=defaults();
+try{
+  const raw=localStorage.getItem(STORE);
+  if(raw){
+    const s=JSON.parse(raw);
+    if(s&&s.params) for(const k in DEFAULT_PARAMS){ if(typeof s.params[k]==='number'&&isFinite(s.params[k])) state.params[k]=s.params[k]; }
+    if(s&&s.status) for(const k in state.status){ if(LABEL[s.status[k]]) state.status[k]=s.status[k]; }
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(state)); }catch(e){} }
+
+const $=s=>document.querySelector(s);
+const cop=n=>{const r=Math.round(n);return (r<0?'−':'')+'$'+Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+const mil=v=>(v/1e6).toFixed(1).replace('.',',').replace(',0','')+' M';
+const plural=(n,a,b)=>n===1?a:b;
+const joinNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+
+function calc(st){
+  st=st||state;
+  const p=st.params;
+  const fam=FAMS.map((f,fi)=>{
+    let fv=0,fo=0,ov=0,oo=0; const own=[];
+    f.m.forEach((m,mi)=>{
+      const s=st.status[fi+'-'+mi]; if(s==='no') return;
+      if(m.own){ s==='va'?ov++:oo++; own.push({n:m.n,s}); }
+      else { s==='va'?fv++:fo++; }
+    });
+    return {fv,fo,ov,oo,own};
+  });
+  const nVa=fam.reduce((a,x)=>a+x.fv+x.ov,0);
+  const nOpen=fam.reduce((a,x)=>a+x.fo+x.oo,0);
+  const n=p.cuotas;
+  const mVa=nVa*p.pp, mMax=(nVa+nOpen)*p.pp;
+  const dep=p.finca*p.abono/100;
+  const reach=(monthly,target)=>{ if(monthly<=0||target<=0) return null; const k=Math.ceil(target/monthly); return k<=n?k:null; };
+  return {st,p,fam,nVa,nOpen,n,mVa,mMax,tVa:mVa*n,tMax:mMax*n,dep,
+    festVa:mVa*n-p.finca-p.colchon, festMax:mMax*n-p.finca-p.colchon,
+    depVa:reach(mVa,dep), depMax:reach(mMax,dep)};
+}
+
+function renderFams(c){
+  $('#fams').innerHTML=FAMS.map((f,fi)=>{
+    const x=c.fam[fi], pp=c.p.pp;
+    const rows=f.m.map((m,mi)=>{
+      const cur=state.status[fi+'-'+mi];
+      const btns=['va','open','no'].map(v=>`<button type="button" data-v="${v}" data-k="${fi}-${mi}-${v}" aria-pressed="${cur===v}">${LABEL[v]}</button>`).join('');
+      return `<li class="person"><span class="pname">${m.n}${m.own?'<em>Trabaja, paga su cuota aparte</em>':''}</span><div class="seg" role="group" aria-label="${m.n}: asistencia">${btns}</div></li>`;
+    }).join('');
+    const famNow=x.fv*pp, famMax=(x.fv+x.fo)*pp;
+    let foot=`<div class="big">${cop(famNow)} <small>al mes</small></div>`;
+    if(x.fo>0) foot+=`<div class="line open">Hasta ${cop(famMax)} si confirman los abiertos</div>`;
+    foot+=`<div class="line">En ${c.n} cuotas: ${cop(famNow*c.n)}</div>`;
+    if(x.own.length){
+      foot+=`<div class="line">Aparte: ${x.own.map(o=>`${o.n} ${cop(pp)}${o.s==='open'?' (abierto)':''}`).join(', ')}</div>`;
+    }
+    return `<article class="card fam"><header><h3>${f.name}</h3><p class="sub">${f.sub}</p></header><ul class="people">${rows}</ul><div class="famfoot">${foot}</div></article>`;
+  }).join('');
+}
+
+function monthLabel(k){ return k?MONTHS_FULL[k-1]:null; }
+
+function renderSummary(c){
+  const p=c.p, tot=c.nVa+c.nOpen;
+  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona aportando junta','personas aportando juntan')} <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
+  if(c.nOpen>0) ins+=` Si los ${c.nOpen} abiertos también van, serían <b>${cop(c.festMax)}</b>.`;
+  $('#insight').innerHTML=ins;
+
+  const row=(l,a,b,cls,negA,negB)=>`<tr${cls?` class="${cls}"`:''}><td>${l}</td><td${negA?' class="neg"':''}>${a}</td><td${negB?' class="neg"':''}>${b}</td></tr>`;
+  $('#sumtbl').innerHTML=`<thead><tr><th></th><th>Van</th><th>Con abiertos</th></tr></thead><tbody>`+
+    row('Personas que aportan',c.nVa,tot)+
+    row('En la finca (con Papá)',c.nVa+1,tot+1)+
+    row('Cuota mensual',cop(c.mVa),cop(c.mMax))+
+    row(`Recaudo en ${c.n} ${plural(c.n,'cuota','cuotas')}`,cop(c.tVa),cop(c.tMax))+
+    row('Finca','−'+cop(p.finca),'−'+cop(p.finca))+
+    row('Colchón','−'+cop(p.colchon),'−'+cop(p.colchon))+
+    row('Queda para el festejo',cop(c.festVa),cop(c.festMax),'strong',c.festVa<0,c.festMax<0)+`</tbody>`;
+
+  const al=[];
+  const need=c.nVa+1, needMax=tot+1;
+  if(need>p.cap) al.push(['bad',`Solo con los que van ya son ${need} en la finca y la capacidad es ${p.cap}. Busquen una finca más grande o ajusten la lista.`]);
+  else if(needMax>p.cap) al.push(['warn',`Si confirman todos los abiertos serían ${needMax} personas y la finca es para ${p.cap}. Cotícenla desde ya para ${needMax} o más.`]);
+  if(c.festVa<0) al.push(['bad',`Con los que van faltan ${cop(-c.festVa)} para cubrir finca y colchón.`]);
+  else if(c.festMax<0) al.push(['warn',`Si los abiertos no van, faltan ${cop(-c.festMax)} para cubrir finca y colchón.`]);
+  if(p.abono>0){
+    const a=c.depVa?`en ${monthLabel(c.depVa)}`:'no se alcanza en las cuotas';
+    const b=c.depMax?`en ${monthLabel(c.depMax)}`:'no se alcanza en las cuotas';
+    al.push(['ok',`Abono de ${p.abono}% (${cop(c.dep)}) con los que van: ${a}.`+(c.nOpen>0?` Con abiertos: ${b}.`:'')]);
+  }
+  if(c.nOpen>0) al.push(['warn',`Hay ${c.nOpen} ${plural(c.nOpen,'persona abierta','personas abiertas')}. Acuerden una fecha límite para confirmar y que quien entre tarde se ponga al día con las cuotas.`]);
+  $('#alerts').innerHTML=al.map(([k,t])=>`<li class="${k==='ok'?'':k}">${t}</li>`).join('');
+}
+
+function renderChart(c){
+  const p=c.p, n=c.n;
+  const W=680,H=300,L=52,R=100,T=14,B=34, pw=W-L-R, ph=H-T-B;
+  const maxV=Math.max(c.tMax,p.finca,1)*1.08;
+  const steps=[250000,500000,1000000,2000000,2500000,5000000,10000000];
+  const step=steps.find(s=>maxV/s<=6)||10000000;
+  const yTop=Math.ceil(maxV/step)*step;
+  const X=i=>L+pw*(i/n), Y=v=>T+ph*(1-v/yTop);
+  const same=c.nOpen===0;
+  let g='';
+  for(let v=0;v<=yTop;v+=step){
+    g+=`<line class="gl" x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v===0?'0':mil(v)}</text>`;
+  }
+  for(let i=1;i<=n;i++) g+=`<text class="tx" x="${X(i)}" y="${H-12}" text-anchor="middle">${MONTHS[i-1]}</text>`;
+  const pts=m=>Array.from({length:n+1},(_,i)=>`${X(i).toFixed(1)},${Y(m*i).toFixed(1)}`).join(' ');
+  let s='';
+  s+=`<line x1="${L}" x2="${L+pw}" y1="${Y(p.finca)}" y2="${Y(p.finca)}" style="stroke:var(--ink);stroke-width:2"/>`;
+  s+=`<text class="tx tv halo" x="${L+6}" y="${Y(p.finca)-7}" style="fill:var(--ink)">Finca ${cop(p.finca)}</text>`;
+  if(p.abono>0&&p.abono<100){
+    s+=`<line x1="${L}" x2="${L+pw}" y1="${Y(c.dep)}" y2="${Y(c.dep)}" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4"/>`;
+    s+=`<text class="tx halo" x="${L+6}" y="${Y(c.dep)-6}">Abono ${p.abono}% · ${cop(c.dep)}</text>`;
+  }
+  if(!same) s+=`<polyline points="${pts(c.mMax)}" fill="none" style="stroke:var(--warn);stroke-width:2.5;stroke-dasharray:6 5"/>`;
+  s+=`<polyline points="${pts(c.mVa)}" fill="none" style="stroke:var(--accent);stroke-width:3"/>`;
+  let yVa=Y(c.tVa), yMx=Y(c.tMax);
+  s+=`<circle cx="${X(n)}" cy="${yVa}" r="4.5" style="fill:var(--accent)"/>`;
+  if(!same) s+=`<circle cx="${X(n)}" cy="${yMx}" r="4.5" style="fill:var(--warn)"/>`;
+  let ly=yVa+4, lyM=yMx+4;
+  if(!same&&Math.abs(ly-lyM)<14){ if(lyM<=ly){lyM=ly-14;} else {lyM=ly+14;} }
+  s+=`<text class="tv" x="${X(n)+9}" y="${ly}" style="fill:var(--accent-text)">${cop(c.tVa)}</text>`;
+  if(!same) s+=`<text class="tv" x="${X(n)+9}" y="${lyM}" style="fill:var(--warn)">${cop(c.tMax)}</text>`;
+  $('#chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ahorro acumulado por mes frente al costo de la finca">${g}${s}</svg>`;
+  $('#legend').innerHTML=`<span><i></i>${same?'Ahorro acumulado':'Con los que van'}</span>`+(same?'':`<span><i class="o"></i>Si van también los abiertos</span>`)+`<span><i class="f"></i>Costo de la finca</span>`+(p.abono>0&&p.abono<100?`<span><i class="d"></i>Abono</span>`:'');
+}
+
+function renderTable(c){
+  const p=c.p;
+  const two=c.nOpen>0;
+  let h=`<thead><tr><th>Cuota</th><th>Acumulado</th>${two?'<th>Con abiertos</th>':''}<th style="text-align:left">Hito</th></tr></thead><tbody>`;
+  let fincaDone=false, depDone=false;
+  for(let i=1;i<=c.n;i++){
+    const a=c.mVa*i; let hito='';
+    if(!depDone&&p.abono>0&&p.abono<100&&a>=c.dep&&c.dep>0){ hito='Se junta el abono'; depDone=true; }
+    if(!fincaDone&&a>=p.finca&&p.finca>0){ hito=hito?hito+' · finca cubierta':'Finca cubierta'; fincaDone=true; }
+    h+=`<tr><td>${MONTHS_FULL[i-1][0].toUpperCase()+MONTHS_FULL[i-1].slice(1)} (${i})</td><td>${cop(a)}</td>${two?`<td>${cop(c.mMax*i)}</td>`:''}<td class="hito">${hito}</td></tr>`;
+  }
+  $('#mtable').innerHTML=h+'</tbody>';
+}
+
+function famLine(c,fi){
+  const f=FAMS[fi], x=c.fam[fi], pp=c.p.pp;
+  let t=`- ${f.name}: ${cop(x.fv*pp)}/mes`;
+  if(x.fo>0) t+=` (hasta ${cop((x.fv+x.fo)*pp)} si confirman los abiertos)`;
+  if(x.own.length) t+=`; aparte ${x.own.map(o=>`${o.n} ${cop(pp)}${o.s==='open'?' (abierto)':''}`).join(', ')}`;
+  return t;
+}
+function buildText(){
+  const c=calc(), p=c.p, tot=c.nVa+c.nOpen;
+  const lines=[
+    '80 años de Antonio Guerrero · Plan de ahorro',
+    `${c.n} cuotas (${MONTHS_FULL[0]} a ${MONTHS_FULL[c.n-1]} de 2027) · ${cop(p.pp)} por persona al mes`,
+    '',
+    'Por familia:',
+    ...FAMS.map((_,i)=>famLine(c,i)),
+    '',
+    `Con los que van (${c.nVa} personas, ${c.nVa+1} en la finca con Papá): ${cop(c.mVa)}/mes, recaudo ${cop(c.tVa)}, finca ${cop(p.finca)}, colchón ${cop(p.colchon)}, para el festejo ${cop(c.festVa)}.`
+  ];
+  if(c.nOpen>0) lines.push(`Si los abiertos también van (${tot} personas, ${tot+1} en la finca): ${cop(c.mMax)}/mes, recaudo ${cop(c.tMax)}, para el festejo ${cop(c.festMax)}.`);
+  return lines.join('\n');
+}
+
+/* Pagos */
+const paid=new Set();
+let db=null;
+function payRows(c){
+  const pp=c.p.pp, rows=[];
+  FAMS.forEach((f,fi)=>{
+    const x=c.fam[fi];
+    rows.push({key:'f'+fi,label:f.name,amt:x.fv*pp,open:x.fv===0&&x.fo>0,off:x.fv+x.fo===0});
+    f.m.forEach((m,mi)=>{
+      if(!m.own) return;
+      const s=c.st.status[fi+'-'+mi];
+      rows.push({key:'m'+fi+'-'+mi,label:m.n,sub:'Paga aparte',amt:s==='va'?pp:0,open:s==='open',off:s==='no'});
+    });
+  });
+  return rows;
+}
+function renderPay(){
+  const c=calc(official);
+  const rows=payRows(c), n=c.n;
+  let h='<thead><tr><th>Quién paga</th>'+MONTHS.slice(0,n).map(m=>`<th>${m}</th>`).join('')+'<th>Pagado</th></tr></thead><tbody>';
+  const monthSum=Array(n).fill(0); let total=0;
+  rows.forEach(r=>{
+    let rowSum=0;
+    h+=`<tr><td>${r.label}<small>${r.off?'No va':r.open?'Abierto: aún sin cuota':(r.sub?r.sub+' · ':'')+cop(r.amt)+' al mes'}</small></td>`;
+    for(let i=0;i<n;i++){
+      if(r.off||r.amt===0){ h+='<td class="na">–</td>'; continue; }
+      const k=r.key+'_'+i, on=paid.has(k);
+      if(on){ rowSum+=r.amt; monthSum[i]+=r.amt; }
+      h+=`<td><input type="checkbox" id="pay-${k}" data-pay="${k}" ${on?'checked':''} disabled aria-label="${r.label}, ${MONTHS_FULL[i]}: pagado"></td>`;
+    }
+    total+=rowSum;
+    h+=`<td class="rt">${cop(rowSum)}</td></tr>`;
+  });
+  h+='</tbody><tfoot><tr><td>Recogido en el mes</td>'+monthSum.map(v=>`<td>${v?mil(v):'–'}</td>`).join('')+`<td>${cop(total)}</td></tr></tfoot>`;
+  $('#paytbl').innerHTML=h;
+  const pct=c.tVa>0?Math.min(100,total/c.tVa*100):0;
+  $('#payprog').innerHTML=`<div><b>${cop(total)}</b> recogidos de ${cop(c.tVa)} (${Math.round(pct)}%)</div><div class="paybar"><i style="width:${pct}%"></i></div>`;
+}
+/* Datos oficiales: el administrador actualiza pagos.json en el repositorio */
+let official=defaults();
+async function loadOfficial(){
+  const ps=$('#paystatus');
+  try{
+    const res=await fetch('pagos.json?v='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('http '+res.status);
+    const d=await res.json();
+    paid.clear(); (d.pagos||[]).forEach(k=>paid.add(k));
+    if(d.oficial){
+      const ns=defaults();
+      for(const k in DEFAULT_PARAMS) if(d.oficial.params&&typeof d.oficial.params[k]==='number') ns.params[k]=d.oficial.params[k];
+      for(const k in ns.status) if(d.oficial.status&&LABEL[d.oficial.status[k]]) ns.status[k]=d.oficial.status[k];
+      official=ns;
+    }
+    ps.textContent=d.actualizado?'Última actualización de pagos: '+d.actualizado+'.':'';
+  }catch(e){ ps.textContent='No se pudieron cargar los pagos. Intenta recargar la página.'; }
+  renderPay();
+}
+const dataOf=null;
+
+function render(){
+  const ae=document.activeElement;
+  const ak=ae&&ae.dataset?(ae.dataset.k||ae.dataset.pay):null;
+  const c=calc();
+  renderFams(c); renderSummary(c); renderChart(c); renderTable(c); renderPay();
+  if(ak){ const el=document.querySelector('[data-k="'+ak+'"],[data-pay="'+ak+'"]'); if(el) el.focus({preventScroll:true}); }
+  save();
+}
+
+/* Eventos */
+$('#fams').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]'); if(!b) return;
+  const [fi,mi,v]=b.dataset.k.split('-');
+  state.status[fi+'-'+mi]=v; render(); 
+});
+const FIELDS={'in-pp':['pp',0,1e7],'in-cuotas':['cuotas',1,10],'in-finca':['finca',0,1e9],'in-cap':['cap',1,200],'in-colchon':['colchon',0,1e9],'in-abono':['abono',0,100]};
+function syncInputs(){ for(const id in FIELDS) $('#'+id).value=state.params[FIELDS[id][0]]; }
+for(const id in FIELDS){
+  $('#'+id).addEventListener('input',e=>{
+    const [k,lo,hi]=FIELDS[id];
+    let v=parseFloat(e.target.value); if(!isFinite(v)) v=0;
+    if(k==='cuotas') v=Math.round(v);
+    state.params[k]=Math.min(hi,Math.max(lo,v));
+    render(); 
+  });
+}
+$('#btn-reset').addEventListener('click',()=>{ state=defaults(); syncInputs(); $('#copybox').hidden=true; $('#status').textContent='Se restablecieron los valores iniciales.'; render(); });
+$('#btn-copy').addEventListener('click',async()=>{
+  const t=buildText(), box=$('#copybox'), st=$('#status');
+  box.value=t;
+  try{ await navigator.clipboard.writeText(t); box.hidden=true; st.textContent='Resumen copiado. Péguenlo en el grupo de WhatsApp de los hermanos.'; }
+  catch(e){ box.hidden=false; box.focus(); box.select(); st.textContent='No se pudo copiar solo. El texto está seleccionado: cópienlo con el menú o con Ctrl+C.'; }
+});
+
+syncInputs();
+render();
+loadOfficial();
+</script>
+</body>
+</html>
