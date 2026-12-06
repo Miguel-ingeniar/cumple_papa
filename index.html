@@ -293,7 +293,7 @@ function monthLabel(k){ return k?MONTHS_FULL[k-1]:null; }
 function renderSummary(c){
   $('#lede').textContent=`Plan de ahorro a ${c.n} ${plural(c.n,'mes','meses')} para celebración Cumpleaños Antuquito.`;
   const p=c.p, tot=c.nVa+c.nOpen;
-  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona','personas')} aportando ahorramos <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
+  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona','personas')} aportando de ${cop(p.pp)} mensual ahorramos <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
   if(c.nOpen>0) ins+=` Si los ${c.nOpen} abiertos también van, serían <b>${cop(c.festMax)}</b>.`;
   $('#insight').innerHTML=ins;
 
