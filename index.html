@@ -156,11 +156,11 @@ textarea.copybox{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,C
         <h2 id="h-sup">Supuestos</h2>
         <p class="hint">Valores para discutir en la reunión.</p>
         <div class="card assump">
-          <div class="field"><label for="in-pp">Aporte por persona al mes</label><input id="in-pp" type="number" min="0" step="5000" inputmode="numeric"><small>Equivale a $100.000 por pareja.</small></div>
+          <div class="field"><label for="in-pp">Aporte por persona al mes</label><input id="in-pp" type="text" inputmode="numeric" autocomplete="off"><small>Equivale a $100.000 por pareja.</small></div>
           <div class="field"><label for="in-cuotas">Número de cuotas</label><input id="in-cuotas" type="number" min="1" max="10" step="1" inputmode="numeric"><small>10 cuotas: de febrero a noviembre de 2027.</small></div>
-          <div class="field"><label for="in-finca">Costo de la finca</label><input id="in-finca" type="number" min="0" step="100000" inputmode="numeric"><small>Estimado para 4 días y 3 noches.</small></div>
+          <div class="field"><label for="in-finca">Costo de la finca</label><input id="in-finca" type="text" inputmode="numeric" autocomplete="off"><small>Estimado para 4 días y 3 noches.</small></div>
           <div class="field"><label for="in-cap">Capacidad de la finca (personas)</label><input id="in-cap" type="number" min="1" step="1" inputmode="numeric"><small>Incluye a Papá.</small></div>
-          <div class="field"><label for="in-colchon">Colchón para imprevistos</label><input id="in-colchon" type="number" min="0" step="50000" inputmode="numeric"><small>No se gasta hasta el final.</small></div>
+          <div class="field"><label for="in-colchon">Colchón para imprevistos</label><input id="in-colchon" type="text" inputmode="numeric" autocomplete="off"><small>No se gasta hasta el final.</small></div>
           <div class="field"><label for="in-abono">Abono para reservar (%)</label><input id="in-abono" type="number" min="0" max="100" step="5" inputmode="numeric"><small>Muchas fincas piden 30% a 50%.</small></div>
         </div>
       </section>
@@ -467,13 +467,23 @@ $('#fams').addEventListener('click',e=>{
   state.status[fi+'-'+mi]=v; render(); 
 });
 const FIELDS={'in-pp':['pp',0,1e7],'in-cuotas':['cuotas',1,10],'in-finca':['finca',0,1e9],'in-cap':['cap',1,200],'in-colchon':['colchon',0,1e9],'in-abono':['abono',0,100]};
-function syncInputs(){ for(const id in FIELDS) $('#'+id).value=state.params[FIELDS[id][0]]; }
+const MONEY=new Set(['in-pp','in-finca','in-colchon']);
+const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function syncInputs(){ for(const id in FIELDS){ const v=state.params[FIELDS[id][0]]; $('#'+id).value=MONEY.has(id)?dots(v):v; } }
 for(const id in FIELDS){
   $('#'+id).addEventListener('input',e=>{
     const [k,lo,hi]=FIELDS[id];
-    let v=parseFloat(e.target.value); if(!isFinite(v)) v=0;
+    const el=e.target, money=MONEY.has(id);
+    const before=money?el.value.slice(0,el.selectionStart).replace(/\D/g,'').length:0;
+    let v=parseFloat(money?el.value.replace(/\D/g,''):el.value); if(!isFinite(v)) v=0;
     if(k==='cuotas') v=Math.round(v);
     state.params[k]=Math.min(hi,Math.max(lo,v));
+    if(money){
+      const empty=el.value.replace(/\D/g,'')==='';
+      el.value=empty?'':dots(state.params[k]);
+      let pos=0,cnt=0; while(pos<el.value.length&&cnt<before){ if(/\d/.test(el.value[pos])) cnt++; pos++; }
+      try{ el.setSelectionRange(pos,pos); }catch(err){}
+    }
     render(); 
   });
 }
