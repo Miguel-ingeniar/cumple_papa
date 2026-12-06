@@ -137,7 +137,7 @@ textarea.copybox{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,C
   <header class="top">
     <div class="eyebrow">21 de diciembre de 2027 · 4 días, 3 noches</div>
     <h1>Celebración 80 Años Papá</h1>
-    <p class="lede">Plan de ahorro, celebración Cumpleaños Antuquito.</p>
+    <p class="lede" id="lede">Plan de ahorro a 10 meses para celebración Cumpleaños Antuquito.</p>
   </header>
 
   <div class="layout">
@@ -147,7 +147,7 @@ textarea.copybox{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,C
         <p class="hint">Es una simulación en tu pantalla: lo que cambies aquí no modifica el plan oficial ni lo ven los demás. Marca a cada persona como <b>Va</b>, <b>Abierto</b> (aún no confirma) o <b>No va</b>. Cada persona que va aporta el mismo valor al mes: $100.000 por pareja equivale a $50.000 por persona.</p>
         <div class="papa">
           <div class="badge" aria-hidden="true">80</div>
-          <div><b>Papá Antonio, invitado de honor</b><p>No aporta y cuenta en la capacidad de la finca. Es sorpresa: no lo agreguen al grupo de WhatsApp.</p></div>
+          <div><b>Papá invitado de honor</b><p>No aporta y cuenta en la capacidad de la finca. Es sorpresa: no lo agreguen al grupo de WhatsApp.</p></div>
         </div>
         <div class="fams" id="fams"></div>
       </section>
@@ -291,8 +291,9 @@ function renderFams(c){
 function monthLabel(k){ return k?MONTHS_FULL[k-1]:null; }
 
 function renderSummary(c){
+  $('#lede').textContent=`Plan de ahorro a ${c.n} ${plural(c.n,'mes','meses')} para celebración Cumpleaños Antuquito.`;
   const p=c.p, tot=c.nVa+c.nOpen;
-  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona aportando junta','personas aportando juntan')} <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
+  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona','personas')} aportando ahorramos <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
   if(c.nOpen>0) ins+=` Si los ${c.nOpen} abiertos también van, serían <b>${cop(c.festMax)}</b>.`;
   $('#insight').innerHTML=ins;
 
