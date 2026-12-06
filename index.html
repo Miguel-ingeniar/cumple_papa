@@ -161,7 +161,7 @@ textarea.copybox{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,C
           <div class="field"><label for="in-finca">Costo de la finca</label><input id="in-finca" type="text" inputmode="numeric" autocomplete="off"><small>Estimado para 4 días y 3 noches.</small></div>
           <div class="field"><label for="in-cap">Capacidad de la finca (personas)</label><input id="in-cap" type="number" min="1" step="1" inputmode="numeric"><small>Incluye a Papá.</small></div>
           <div class="field"><label for="in-colchon">Colchón para imprevistos</label><input id="in-colchon" type="text" inputmode="numeric" autocomplete="off"><small>No se gasta hasta el final.</small></div>
-          <div class="field"><label for="in-abono">Abono para reservar (%)</label><input id="in-abono" type="number" min="0" max="100" step="5" inputmode="numeric"><small>Muchas fincas piden 30% a 50%.</small></div>
+          <div class="field"><label for="in-abono">Abono para reservar ($)</label><input id="in-abono" type="text" inputmode="numeric" autocomplete="off"><small>Valor en pesos que pida la finca para separar la fecha.</small></div>
         </div>
       </section>
 
@@ -220,7 +220,7 @@ const FAMS=[
   {name:'Freddy Guerrero', sub:'Con su esposa Criss y su hija Lucianita', m:[
     {n:'Freddy'},{n:'Criss'},{n:'Lucianita'}]}
 ];
-const DEFAULT_PARAMS={pp:50000,cuotas:10,finca:4500000,cap:17,colchon:300000,abono:50};
+const DEFAULT_PARAMS={pp:50000,cuotas:10,finca:4500000,cap:17,colchon:300000,abonoV:1000000};
 const STORE='cumple-papa-simulacion-v1';
 const LABEL={va:'Va',open:'Abierto',no:'No va'};
 
@@ -262,7 +262,7 @@ function calc(st){
   const nOpen=fam.reduce((a,x)=>a+x.fo+x.oo,0);
   const n=p.cuotas;
   const mVa=nVa*p.pp, mMax=(nVa+nOpen)*p.pp;
-  const dep=p.finca*p.abono/100;
+  const dep=Math.min(p.abonoV,p.finca);
   const reach=(monthly,target)=>{ if(monthly<=0||target<=0) return null; const k=Math.ceil(target/monthly); return k<=n?k:null; };
   return {st,p,fam,nVa,nOpen,n,mVa,mMax,tVa:mVa*n,tMax:mMax*n,dep,
     festVa:mVa*n-p.finca-p.colchon, festMax:mMax*n-p.finca-p.colchon,
@@ -312,10 +312,10 @@ function renderSummary(c){
   else if(needMax>p.cap) al.push(['warn',`Si confirman todos los abiertos serían ${needMax} personas y la finca es para ${p.cap}. Cotícenla desde ya para ${needMax} o más.`]);
   if(c.festVa<0) al.push(['bad',`Con los que van faltan ${cop(-c.festVa)} para cubrir finca y colchón.`]);
   else if(c.festMax<0) al.push(['warn',`Si los abiertos no van, faltan ${cop(-c.festMax)} para cubrir finca y colchón.`]);
-  if(p.abono>0){
+  if(p.abonoV>0){
     const a=c.depVa?`en ${monthLabel(c.depVa)}`:'no se alcanza en las cuotas';
     const b=c.depMax?`en ${monthLabel(c.depMax)}`:'no se alcanza en las cuotas';
-    al.push(['ok',`Abono de ${p.abono}% (${cop(c.dep)}) con los que van: ${a}.`+(c.nOpen>0?` Con abiertos: ${b}.`:'')]);
+    al.push(['ok',`Abono para reservar: ${cop(c.dep)}. Se junta ${c.depVa?a:'(no se alcanza en las cuotas)'} con los que van`+(c.nOpen>0?` y ${c.depMax?b:'(no se alcanza)'} con abiertos`:'')+`. Después del abono falta ${cop(p.finca-c.dep)} de la finca.`]);
   }
   if(c.nOpen>0) al.push(['warn',`Hay ${c.nOpen} ${plural(c.nOpen,'persona abierta','personas abiertas')}. Acuerden una fecha límite para confirmar y que quien entre tarde se ponga al día con las cuotas.`]);
   $('#alerts').innerHTML=al.map(([k,t])=>`<li class="${k==='ok'?'':k}">${t}</li>`).join('');
@@ -339,9 +339,9 @@ function renderChart(c){
   let s='';
   s+=`<line x1="${L}" x2="${L+pw}" y1="${Y(p.finca)}" y2="${Y(p.finca)}" style="stroke:var(--ink);stroke-width:2"/>`;
   s+=`<text class="tx tv halo" x="${L+6}" y="${Y(p.finca)-7}" style="fill:var(--ink)">Finca ${cop(p.finca)}</text>`;
-  if(p.abono>0&&p.abono<100){
+  if(c.dep>0&&c.dep<p.finca){
     s+=`<line x1="${L}" x2="${L+pw}" y1="${Y(c.dep)}" y2="${Y(c.dep)}" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4"/>`;
-    s+=`<text class="tx halo" x="${L+6}" y="${Y(c.dep)-6}">Abono ${p.abono}% · ${cop(c.dep)}</text>`;
+    s+=`<text class="tx halo" x="${L+6}" y="${Y(c.dep)-6}">Abono ${cop(c.dep)}</text>`;
   }
   if(!same) s+=`<polyline points="${pts(c.mMax)}" fill="none" style="stroke:var(--warn);stroke-width:2.5;stroke-dasharray:6 5"/>`;
   s+=`<polyline points="${pts(c.mVa)}" fill="none" style="stroke:var(--accent);stroke-width:3"/>`;
@@ -353,7 +353,7 @@ function renderChart(c){
   s+=`<text class="tv" x="${X(n)+9}" y="${ly}" style="fill:var(--accent-text)">${cop(c.tVa)}</text>`;
   if(!same) s+=`<text class="tv" x="${X(n)+9}" y="${lyM}" style="fill:var(--warn)">${cop(c.tMax)}</text>`;
   $('#chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ahorro acumulado por mes frente al costo de la finca">${g}${s}</svg>`;
-  $('#legend').innerHTML=`<span><i></i>${same?'Ahorro acumulado':'Con los que van'}</span>`+(same?'':`<span><i class="o"></i>Si van también los abiertos</span>`)+`<span><i class="f"></i>Costo de la finca</span>`+(p.abono>0&&p.abono<100?`<span><i class="d"></i>Abono</span>`:'');
+  $('#legend').innerHTML=`<span><i></i>${same?'Ahorro acumulado':'Con los que van'}</span>`+(same?'':`<span><i class="o"></i>Si van también los abiertos</span>`)+`<span><i class="f"></i>Costo de la finca</span>`+(c.dep>0&&c.dep<p.finca?`<span><i class="d"></i>Abono</span>`:'');
 }
 
 function renderTable(c){
@@ -363,7 +363,7 @@ function renderTable(c){
   let fincaDone=false, depDone=false;
   for(let i=1;i<=c.n;i++){
     const a=c.mVa*i; let hito='';
-    if(!depDone&&p.abono>0&&p.abono<100&&a>=c.dep&&c.dep>0){ hito='Se junta el abono'; depDone=true; }
+    if(!depDone&&c.dep>0&&c.dep<p.finca&&a>=c.dep){ hito='Se junta el abono'; depDone=true; }
     if(!fincaDone&&a>=p.finca&&p.finca>0){ hito=hito?hito+' · finca cubierta':'Finca cubierta'; fincaDone=true; }
     h+=`<tr><td>${MONTHS_FULL[i-1][0].toUpperCase()+MONTHS_FULL[i-1].slice(1)} (${i})</td><td>${cop(a)}</td>${two?`<td>${cop(c.mMax*i)}</td>`:''}<td class="hito">${hito}</td></tr>`;
   }
@@ -466,8 +466,8 @@ $('#fams').addEventListener('click',e=>{
   const [fi,mi,v]=b.dataset.k.split('-');
   state.status[fi+'-'+mi]=v; render(); 
 });
-const FIELDS={'in-pp':['pp',0,1e7],'in-cuotas':['cuotas',1,10],'in-finca':['finca',0,1e9],'in-cap':['cap',1,200],'in-colchon':['colchon',0,1e9],'in-abono':['abono',0,100]};
-const MONEY=new Set(['in-pp','in-finca','in-colchon']);
+const FIELDS={'in-pp':['pp',0,1e7],'in-cuotas':['cuotas',1,10],'in-finca':['finca',0,1e9],'in-cap':['cap',1,200],'in-colchon':['colchon',0,1e9],'in-abono':['abonoV',0,1e9]};
+const MONEY=new Set(['in-pp','in-finca','in-colchon','in-abono']);
 const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function syncInputs(){ for(const id in FIELDS){ const v=state.params[FIELDS[id][0]]; $('#'+id).value=MONEY.has(id)?dots(v):v; } }
 for(const id in FIELDS){
