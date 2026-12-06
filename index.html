@@ -293,7 +293,7 @@ function monthLabel(k){ return k?MONTHS_FULL[k-1]:null; }
 function renderSummary(c){
   $('#lede').textContent=`Plan de ahorro a ${c.n} ${plural(c.n,'mes','meses')} para celebración Cumpleaños Antuquito.`;
   const p=c.p, tot=c.nVa+c.nOpen;
-  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona','personas')} aportando de ${cop(p.pp)} mensual ahorramos <b>${cop(c.tVa)}</b>. Después de la finca y el colchón quedan <b>${cop(c.festVa)}</b> para el festejo.`;
+  let ins=`Con <b>${c.nVa}</b> ${plural(c.nVa,'persona','personas')} aportando de ${cop(p.pp)} mensual ahorramos <b>${cop(c.tVa)}</b>. Después de la finca y el colchón de imprevistos quedan <b>${cop(c.festVa)}</b> para el festejo.`;
   if(c.nOpen>0) ins+=` Si los ${c.nOpen} abiertos también van, serían <b>${cop(c.festMax)}</b>.`;
   $('#insight').innerHTML=ins;
 
@@ -304,15 +304,15 @@ function renderSummary(c){
     row('Cuota mensual',cop(c.mVa),cop(c.mMax))+
     row(`Recaudo en ${c.n} ${plural(c.n,'cuota','cuotas')}`,cop(c.tVa),cop(c.tMax))+
     row('Finca','−'+cop(p.finca),'−'+cop(p.finca))+
-    row('Colchón','−'+cop(p.colchon),'−'+cop(p.colchon))+
+    row('Colchón de imprevistos','−'+cop(p.colchon),'−'+cop(p.colchon))+
     row('Queda para el festejo',cop(c.festVa),cop(c.festMax),'strong',c.festVa<0,c.festMax<0)+`</tbody>`;
 
   const al=[];
   const need=c.nVa+1, needMax=tot+1;
   if(need>p.cap) al.push(['bad',`Solo con los que van ya son ${need} en la finca y la capacidad es ${p.cap}. Busquen una finca más grande o ajusten la lista.`]);
   else if(needMax>p.cap) al.push(['warn',`Si confirman todos los abiertos serían ${needMax} personas y la finca es para ${p.cap}. Cotícenla desde ya para ${needMax} o más.`]);
-  if(c.festVa<0) al.push(['bad',`Con los que van faltan ${cop(-c.festVa)} para cubrir finca y colchón.`]);
-  else if(c.festMax<0) al.push(['warn',`Si los abiertos no van, faltan ${cop(-c.festMax)} para cubrir finca y colchón.`]);
+  if(c.festVa<0) al.push(['bad',`Con los que van faltan ${cop(-c.festVa)} para cubrir finca y colchón de imprevistos.`]);
+  else if(c.festMax<0) al.push(['warn',`Si los abiertos no van, faltan ${cop(-c.festMax)} para cubrir finca y colchón de imprevistos.`]);
   if(p.abonoV>0){
     const a=c.depVa?`en ${monthLabel(c.depVa)}`:'no se alcanza en las cuotas';
     const b=c.depMax?`en ${monthLabel(c.depMax)}`:'no se alcanza en las cuotas';
@@ -387,7 +387,7 @@ function buildText(){
     'Por familia:',
     ...FAMS.map((_,i)=>famLine(c,i)),
     '',
-    `Con los que van (${c.nVa} personas, ${c.nVa+1} en la finca con Papá): ${cop(c.mVa)}/mes, recaudo ${cop(c.tVa)}, finca ${cop(p.finca)}, colchón ${cop(p.colchon)}, para el festejo ${cop(c.festVa)}.`
+    `Con los que van (${c.nVa} personas, ${c.nVa+1} en la finca con Papá): ${cop(c.mVa)}/mes, recaudo ${cop(c.tVa)}, finca ${cop(p.finca)}, colchón de imprevistos ${cop(p.colchon)}, para el festejo ${cop(c.festVa)}.`
   ];
   if(c.nOpen>0) lines.push(`Si los abiertos también van (${tot} personas, ${tot+1} en la finca): ${cop(c.mMax)}/mes, recaudo ${cop(c.tMax)}, para el festejo ${cop(c.festMax)}.`);
   return lines.join('\n');
